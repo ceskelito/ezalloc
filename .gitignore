@@ -10,3 +10,4 @@ test
 test_leaks
 valout*
 compile_flags.txt
+_codeql_detected_source_root
