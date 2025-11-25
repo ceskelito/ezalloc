@@ -26,6 +26,8 @@ OBJS	= $(addprefix $(ODIR)/,$(addsuffix .o, $(FILES)))
 
 TEST_BIN = test
 TEST_SRC = test.c
+TEST_LEAKS_BIN = test_leaks
+TEST_LEAKS_SRC = test_leaks.c
 
 vpath %.c $(SDIR):$(SDIR)/internal
 
@@ -43,17 +45,24 @@ $(NAME): $(OBJS)
 $(TEST_BIN): $(NAME) $(TEST_SRC)
 	$(CC) $(CFLAGS) $(IFLAGS) $(TEST_SRC) -L. -lezalloc -o $(TEST_BIN)
 
+$(TEST_LEAKS_BIN): $(NAME) $(TEST_LEAKS_SRC)
+	$(CC) -Wall -Wextra $(IFLAGS) $(TEST_LEAKS_SRC) -L. -lezalloc -o $(TEST_LEAKS_BIN)
+
 run-test: $(TEST_BIN)
 	valgrind $(VAL_FLAGS) ./$(TEST_BIN)
+
+run-leak-test: $(TEST_LEAKS_BIN)
+	valgrind $(VAL_FLAGS) ./$(TEST_LEAKS_BIN)
 
 clean:
 	$(RM) $(OBJS)
 	$(RM) -r $(ODIR)
 	$(RM) $(TEST_BIN)
+	$(RM) $(TEST_LEAKS_BIN)
 	
 fclean: clean
 	$(RM) $(NAME)
 
 re: fclean all
 
-.PHONY: clean fclean re all run-test
+.PHONY: clean fclean re all run-test run-leak-test
