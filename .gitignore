@@ -7,5 +7,6 @@ objs/
 .vscode/
 
 test
+test_leaks
 valout*
 compile_flags.txt

@@ -29,7 +29,9 @@ void	*ez_calloc(size_t size, size_t count)
 	}
 	new_ptr = ez_alloc_handler(size * count, NEW, NO_DATA);
 	if (new_ptr)
+	{
 		internal_bzero(new_ptr, size * count);
+	}
 	return (new_ptr);
 }
 

@@ -29,7 +29,9 @@ void	*ezg_calloc(char *name, size_t size, size_t count)
 	}
 	new_ptr = ezg_alloc_handler(size * count, NEW, NO_DATA, name);
 	if (new_ptr)
+	{
 		internal_bzero(new_ptr, size * count);
+	}
 	return (new_ptr);
 }
 
