@@ -143,6 +143,7 @@ void test_edge_cases(void)
     // Zero-size allocation
     void *zero_alloc = ez_alloc(0);
     // Behavior depends on malloc implementation - may or may not be NULL
+    (void)zero_alloc;
     assert_test(1, "Zero-size allocation handled");
     
     // Release non-tracked pointer (should not crash)
